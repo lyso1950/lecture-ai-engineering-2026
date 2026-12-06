@@ -4,23 +4,53 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
-- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
+- STEP 3 の plan の最後の行：Plan: 36 to add, 0 to change, 0 to destroy.
+- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
 
 ```text
 
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`： "E3KGID2ZYEC9UF"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：via: 1.1 b2465c27e2048825aff127084cf85746.cloudfront.net (CloudFront)
+- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：2026-12-06T15:26:37.939000+00:00 2026/12/06/[$LATEST]674d7335170a49f4b650d905dd5db544 Bedrock response: {"output": {"message": {"content": [{"text": "ジオパーク（Geopark）とは、地質学的に重要な地域や特徴的な地質構造、地形、鉱物資源、化石、または地球の歴史を物語る地質現象を保護し、地域社会の発展と教育のために活用する地域です。ジオパークは、ユネスコが推進する「ユネスコ世界ジオパークネットワーク（UNESCO Global Geoparks Network）」の一環として認定される地域です。\n\nジオパークの主な目的は、以下の通りです：\n\n1. **地質資産の保護**：ジオパークは、地質学的に重要な場所や特徴的な地形、岩石、化石などを保護し、その自然の価値を後世に伝えることを目指します。\n\n2. **地域社会の発展**：ジオパークは、地質資産を活用して地域社会の経済的発展を促進します。これには、ジオツーリズム（地質学的な観光）の促進が含まれます。\n\n3. **教育と研究**：ジオパークは、地質学の教育や研究の場として機能し、科学的知識の普及と啓発に努めます。\n\n4. **持続可能な開発**：ジオパークは、地域社会の持続可能な発展を支援し、環境保護と経済活動のバランスを取ることを目指します。\n\nジオパークは、地質学的価値だけでなく、文化的、歴史的、社会的価値も備えた地域であり、地域社会の多様なニーズに応えながら、地球の自然な遺産を保護する役割を果たしています。\n\n日本国内には、いくつかのジオパークがユネスコによって認定されており、それぞれが独自の地質学的特徴と魅力を持っています。例えば、富士・駿河湾ジオパーク、日光ジオパーク、屋久島ジオパークなどが有名です。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 334, "outputTokens": 423, "totalTokens": 757, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
 
 ```text
 
 ```
 
-- 気づき・疑問：
+- 気づき・疑問：動作するアプリを作成しデプロイしたのは良い経験になると思いました。
 
 ## 宿題
 
